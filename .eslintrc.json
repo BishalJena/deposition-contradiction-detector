@@ -1,0 +1,27 @@
+{
+  "extends": ["next/core-web-vitals", "next/typescript"],
+  "overrides": [
+    {
+      "files": ["src/lib/engine/**/*.ts"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "@anthropic-ai/sdk",
+                "message": "Deterministic engine must never import LLM SDKs (Hard Rule #3)."
+              }
+            ],
+            "patterns": [
+              {
+                "group": ["@/lib/llm/*", "../llm/*", "**/llm/*"],
+                "message": "Deterministic engine must stay completely decoupled from the LLM layer."
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
