@@ -18,9 +18,10 @@ interface ShortcutsDialogProps {
 const SHORTCUTS = [
   { keys: ["j", "↓"], label: "Next contradiction" },
   { keys: ["k", "↑"], label: "Previous contradiction" },
-  { keys: ["m"], label: "Mark / unmark for impeachment" },
+  { keys: ["m"], label: "Mark / unmark for brief" },
   { keys: ["x"], label: "Dismiss selected finding" },
-  { keys: ["e"], label: "Toggle confidence formula breakdown" },
+  { keys: ["e"], label: "Inspect / hide confidence math" },
+  { keys: ["⌘", "E"], label: "Edit / upload source depositions" },
   { keys: ["⌘", "Enter"], label: "Analyze depositions" },
   { keys: ["?"], label: "Toggle keyboard shortcuts" },
 ];
@@ -35,10 +36,10 @@ export function ShortcutsDialog({ open, onOpenChange }: ShortcutsDialogProps) {
             Keyboard Shortcuts
           </DialogTitle>
           <DialogDescription>
-            Navigate findings rapidly during deposition review.
+            Zero-latency keyboard navigation for rapid deposition review.
           </DialogDescription>
         </DialogHeader>
-        <div className="divide-y divide-slate-100">
+        <div className="divide-y divide-[#EEF0F3]">
           {SHORTCUTS.map((s) => (
             <div key={s.label} className="flex items-center justify-between py-2 text-xs">
               <span className="text-slate-700">{s.label}</span>
@@ -46,7 +47,7 @@ export function ShortcutsDialog({ open, onOpenChange }: ShortcutsDialogProps) {
                 {s.keys.map((k) => (
                   <kbd
                     key={k}
-                    className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-700"
+                    className="rounded-md border border-slate-200 bg-[#F8F9FB] px-1.5 py-0.5 font-mono text-[11px] font-medium text-slate-700"
                   >
                     {k}
                   </kbd>
